@@ -210,10 +210,10 @@ test(
 			await b.click('[data-agent="main"] a');
 			await b.wait(visible(`[data-coding-session="${session}"]`));
 			await b.wait(visible(ICON));
-			// No shortcut or scope click: open beside the chat, without focusing the new pane.
+			await b.click(ICON);
 			await b.wait(visible('[data-agents-scope="here"][aria-pressed="true"]'));
 			await b.wait(visible('[data-agents="pane"] [data-agent="subagent"]'));
-			assert.ok(await b.evaluate(`!location.href.includes("edikabe.agents-activity.pane")`));
+			await b.wait(`location.href.includes("edikabe.agents-activity.pane")`);
 			assert.doesNotMatch(await b.text('[data-agents="pane"]'), /Documentation/);
 			await b.click('[data-agents-scope="all"]');
 			await b.wait(`document.querySelector('[data-agents="pane"]')?.textContent.includes('Documentation')`);
@@ -517,3 +517,26 @@ test(
 		}
 	},
 );
+
+test("prompt does not open the activity pane", { skip: BROWSER_SKIP }, async () => {
+	const page = await openPage({ plugins, as: owner, viewport: DESKTOP }, ctx);
+	const b = page.browser;
+	try {
+		const session = await seed(page, 0, ["Toolbar inspected."]);
+		await page.open(APP);
+		await b.wait(visible('[data-agent="main"] a'));
+		await b.type("[data-agents] input", "revision");
+		await b.wait(`document.querySelectorAll('${ROW}').length===1`);
+		await b.click('[data-agent="main"] a');
+		await b.wait(visible(ICON));
+		await preference(page, "language", "fr");
+		await b.wait(`document.querySelector('${ICON}')?.title==='Afficher l’activité des agents'`);
+		const paneOpen = `!!document.querySelector('[data-agents="pane"]')`;
+		assert.equal(await b.evaluate(paneOpen), false);
+		await submit(page, session);
+		await b.wait(`document.body.innerText.includes('Toolbar inspected.')`);
+		assert.equal(await b.evaluate(paneOpen), false);
+	} finally {
+		await page.close(ctx);
+	}
+});

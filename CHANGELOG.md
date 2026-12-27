@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.1] — 2026-12-27
+
+### English
+
+- The Coding pane no longer opens automatically when you enter a session or send a prompt. Open it with **Show agent activity** in the title bar or **+ → Agent activity**.
+- Plugin sources now live under `src/`. No settings or data migration is needed.
+
+### Français
+
+- Le panneau ne s’ouvre plus automatiquement à l’arrivée dans une session Coding ni à l’envoi d’un prompt. Ouvre-le avec **Afficher l’activité des agents** dans la barre de titre ou **+ → Activité des agents**.
+- Les sources du plugin sont désormais regroupées dans `src/`. Aucune migration des réglages ou des données n’est nécessaire.
+
 ## [0.5.0] — 2026-12-27
 
 ### English

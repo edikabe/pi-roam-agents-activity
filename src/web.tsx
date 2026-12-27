@@ -8,11 +8,12 @@ import {
 	type SidePartProps,
 	sidePart,
 } from "@earendil-works/pi-roam/v1/web/transcript";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import styles from "./agents.module.css";
 import { Overview, ThisSession } from "./list.tsx";
 import { messages } from "./messages.ts";
 import { agents } from "./plugin.ts";
+import { shortcutProps } from "./shortcut.ts";
 
 const app = agents.app("app");
 const pane = plugin(agents.name).sidePart<undefined>("pane");
@@ -37,25 +38,15 @@ function ActivityIcon() {
 }
 
 // Mounted with the current Coding frame, even when the pane is closed. Pi handles title-bar overflow.
-function Shortcut({ open, session }: SideCommandsProps<undefined>) {
+function Shortcut({ open }: SideCommandsProps<undefined>) {
 	const { t } = useMessages(messages);
-	// The host recreates `open` as its layout changes. Open only once per session visit,
-	// without taking focus from the chat or reopening a tab the person just closed.
-	const visited = useRef<typeof session>(undefined);
-	useEffect(() => {
-		if (visited.current === session) return;
-		visited.current = session;
-		open(undefined, { focus: false });
-	}, [session, open]);
 	return (
 		<TitleBarItem id={agents.id("shortcut")}>
 			<IconButton
 				data-agents-shortcut=""
-				aria-label={t("openPanel")}
-				title={t("openPanel")}
+				{...shortcutProps(t("openPanel"), open)}
 				hierarchy="tertiary"
 				density="compact"
-				onClick={() => open()}
 			>
 				<ActivityIcon />
 			</IconButton>
