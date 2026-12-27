@@ -4,6 +4,14 @@
 
 **Activité des agents** (`agents-activity`) est un plugin Pi Roam en lecture seule par Edikabe, inspiré d’[Agent Graph](https://github.com/Mayhopar/i-need-to-pi/tree/main/graph). Ni Graph ni Framelift ne sont nécessaires.
 
+## Installation
+
+Dans Pi Roam, choisis **Plugins → Ajouter un plugin** et colle :
+
+```text
+git:github.com/edikabe/pi-roam-agents-activity
+```
+
 ## Utilisation
 
 Dans Coding, **Activité des agents** s’ouvre automatiquement sur **Cette session**, sans interrompre la saisie dans la discussion. Sur téléphone, l’onglet est disponible sans remplacer la discussion. Si tu le fermes, il reste fermé pour cette visite. Pour le rouvrir, clique sur l’icône de liste ramifiée **Afficher l’activité des agents** ou sur **+ → Activité des agents**.

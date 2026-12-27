@@ -4,6 +4,14 @@
 
 **Agent activity** (`agents-activity`) is a read-only Pi Roam plugin by Edikabe, inspired by [Agent Graph](https://github.com/Mayhopar/i-need-to-pi/tree/main/graph). It has no dependency on Graph or Framelift.
 
+## Installation
+
+In Pi Roam, choose **Plugins → Add plugin** and paste:
+
+```text
+git:github.com/edikabe/pi-roam-agents-activity
+```
+
 ## Use
 
 In Coding, **Agent activity** opens automatically on **This session** without taking focus away from the conversation. On a phone the tab is available without replacing the chat. Close it and it stays closed for that visit. Reopen it from the branching list icon **Show agent activity** or **+ → Agent activity**.
