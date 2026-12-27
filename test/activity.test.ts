@@ -6,11 +6,11 @@ import type { ConversationInfo, RunState } from "@earendil-works/pi-roam/v1/sess
 import { ids } from "@earendil-works/pi-roam/v1/testing";
 import type { EntryRecord } from "@earendil-works/pi-roam/v1/web";
 import { fauxAssistantMessage, fauxText, fauxThinking, fauxToolCall } from "@earendil-works/pi-roam/v1/worker";
-import { agentsOf, filterAgents } from "../activity.ts";
-import { commandOf, liveCommands } from "../command.ts";
-import { messages } from "../messages.ts";
-import { recentWork, taskHistory } from "../recent.ts";
-import { HEIGHT, layout, treeOf } from "../tree.ts";
+import { agentsOf, filterAgents } from "../src/activity.ts";
+import { commandOf, liveCommands } from "../src/command.ts";
+import { messages } from "../src/messages.ts";
+import { recentWork, taskHistory } from "../src/recent.ts";
+import { HEIGHT, layout, treeOf } from "../src/tree.ts";
 
 const session = {
 	name: "Version mobile",
