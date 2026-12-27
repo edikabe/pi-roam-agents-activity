@@ -2,12 +2,12 @@
 
 ## Released
 
+- 0.5.1 — The Coding pane opens on request only, not on session entry or prompt submission.
 - 0.5.0 — First public release: live tree and list, task history, command previews and the Coding pane in English and French.
 
-## In progress — 0.5.1 (release preparation)
+## In progress
 
-- [x] Remove automatic pane opening on session entry. Keep the title-bar shortcut and the + menu.
-- [x] Verify that the pane stays closed through prompt submission and opens on request.
+No active work.
 
 ## Planned versions
 
