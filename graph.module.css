@@ -1,0 +1,388 @@
+.graph {
+	--surface: var(--semantic-color-background-surface);
+	--edge: color-mix(in srgb, var(--muted) 55%, var(--surface));
+	display: flex;
+	flex-direction: column;
+	min-height: 270px;
+	flex: 1 1 0;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+}
+.controls,
+.head {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	padding: 5px 8px;
+	flex-wrap: wrap;
+	border-bottom: 1px solid var(--line);
+}
+.graph .controls button,
+.graph .head button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-width: 30px;
+	font-size: 13px;
+	height: 30px;
+	padding: 0 6px;
+	color: var(--muted);
+	border-radius: 6px;
+}
+.graph .controls button:hover:not(:disabled),
+.graph .head button:hover,
+.card .link:hover {
+	color: var(--ink);
+	background: var(--hover);
+}
+.graph .controls button:disabled {
+	cursor: default;
+}
+.graph .controls .live {
+	margin-right: auto;
+	font-size: 12px;
+}
+.live span,
+.state::before {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+.live span {
+	color: var(--positive);
+	box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
+}
+.viewport {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	background:
+		radial-gradient(circle at center, color-mix(in srgb, var(--muted) 23%, transparent) 0.8px, transparent 1px) 0 0 /
+		18px 18px,
+		color-mix(in srgb, var(--fill) 35%, transparent);
+	overflow: auto;
+	overscroll-behavior: contain;
+	overflow-anchor: none;
+	cursor: grab;
+	user-select: none;
+}
+.viewport:active {
+	cursor: grabbing;
+}
+.bounds {
+	flex: none;
+	margin: auto;
+	overflow: clip;
+}
+.plane {
+	position: relative;
+	transform-origin: 0 0;
+}
+.links {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	fill: none;
+	stroke: var(--edge);
+	stroke-width: 1.55;
+	stroke-linecap: round;
+}
+.links [data-live="true"] {
+	stroke: var(--positive);
+	stroke-width: 2;
+	stroke-dasharray: 6 6;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.links [data-live="true"] {
+		animation: flow 1.1s linear infinite;
+	}
+}
+@keyframes flow {
+	to {
+		stroke-dashoffset: -24;
+	}
+}
+.card {
+	--tone: var(--muted);
+	box-sizing: border-box;
+	position: absolute;
+	border-radius: 11px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: 0 2px 6px #0000000c;
+	cursor: default;
+}
+.card:is([data-branch="root"], [data-branch="workspace"]) {
+	--tone: var(--accent);
+	background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.card[data-state="unread"] {
+	--tone: var(--accent);
+}
+.card[data-state="failed"] {
+	--tone: var(--negative);
+}
+.card[data-state="stopped"] {
+	--tone: var(--semantic-color-text-warning);
+}
+.card:is([data-state="busy"], [data-state="starting"], [data-state="success"]) {
+	--tone: var(--positive);
+}
+.card:not([data-state="idle"], [data-state="fresh"]) {
+	border-color: color-mix(in srgb, var(--tone) 55%, var(--line));
+}
+.card[data-selected="true"],
+.card:has(.pick:is(:hover, :focus)) {
+	box-shadow:
+		0 0 0 1.5px var(--accent),
+		0 0 0 5px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.card .pick,
+.card .label {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	padding: 7px 15px 7px 12px;
+	gap: 3px;
+	color: var(--muted);
+	font-size: 11.5px;
+	line-height: 1.35;
+	text-align: left;
+	box-sizing: border-box;
+}
+.card strong,
+.head strong,
+.head > span,
+.state {
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.card strong {
+	font-size: 13px;
+	font-weight: 580;
+	color: var(--ink);
+}
+.card :is(.kicker, .state) {
+	color: var(--tone);
+}
+.kicker,
+.caption {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 500;
+}
+.caption {
+	justify-content: space-between;
+	font-size: 11px;
+}
+.caption > :last-child {
+	flex-shrink: 0;
+}
+.state::before {
+	margin-right: 5px;
+	vertical-align: 1px;
+}
+.card .link {
+	position: absolute;
+	right: 4px;
+	top: 3px;
+	padding: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 5px;
+	color: var(--muted);
+}
+.card .fold {
+	position: absolute;
+	z-index: 1;
+	right: -11px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: grid;
+	place-items: center;
+	padding: 0;
+	width: 21px;
+	height: 21px;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	color: var(--ink);
+	background: var(--surface);
+	font-size: 14px;
+	line-height: 1;
+}
+.card .fold:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+[data-compact="true"] .card .fold {
+	left: -4px;
+	right: auto;
+	top: 100%;
+}
+.excerpt {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	color: var(--ink);
+	font-size: 12px;
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.inspector {
+	border-top: 1px solid var(--line);
+	background: var(--fill);
+	max-height: 41%;
+	overflow: auto;
+	user-select: text;
+}
+.head {
+	position: sticky;
+	top: 0;
+	background: var(--surface);
+	gap: 10px;
+	padding-left: 14px;
+	flex-wrap: nowrap;
+}
+.head > span {
+	color: var(--muted);
+	font-size: 11px;
+}
+.graph .head button {
+	margin-left: auto;
+}
+.inspector [data-agents-detail] {
+	margin: 0;
+	background: transparent;
+}
+@container (max-width: 370px) {
+	.controls {
+		gap: 0;
+		padding: 4px;
+	}
+	.graph .controls button {
+		padding: 0 4px;
+		min-width: 28px;
+	}
+}
+.card[data-branch="request"] .kicker {
+	color: var(--accent);
+	white-space: nowrap;
+	font-size: 11px;
+}
+.count {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+	gap: 3px;
+	color: var(--muted);
+}
+.card[data-branch="older"] {
+	border-style: dashed;
+}
+.card .earlier {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	width: 100%;
+	height: 100%;
+	font-size: 12px;
+	color: var(--accent);
+}
+.history {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	padding: 8px 10px 0 16px;
+	font-size: 12px;
+	color: var(--muted);
+}
+.history > div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 10px;
+	margin-right: auto;
+}
+.history strong {
+	font-weight: 550;
+	color: var(--ink);
+}
+.graph .history button {
+	display: grid;
+	place-items: center;
+	min-width: 30px;
+	height: 30px;
+	color: var(--ink);
+}
+.graph .history button:disabled,
+.card .earlier:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.graph .history button:hover:not(:disabled),
+.card .earlier:hover:not(:disabled) {
+	background: var(--hover);
+}
+@container (max-width: 330px) {
+	.card[data-branch="request"] .count {
+		display: none;
+	}
+	.card[data-branch="request"] .kicker {
+		font-size: 10px;
+		gap: 3px;
+	}
+	.history {
+		padding-left: 10px;
+	}
+	.graph .history button {
+		min-width: 26px;
+	}
+}
+.card .pick[data-command] {
+	padding-right: 11px;
+	gap: 6px;
+}
+.pick[data-command] .kicker {
+	gap: 5px;
+	white-space: nowrap;
+}
+.pick[data-command] .kicker b {
+	font-weight: 600;
+	color: var(--ink);
+}
+.pick[data-command] .kicker > svg:last-child {
+	color: var(--muted);
+	width: 13px;
+}
+.pick[data-command] .excerpt {
+	font:
+		12px / 1.4 ui-monospace,
+		monospace;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+	tab-size: 2;
+}
+.outcome {
+	margin-left: auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

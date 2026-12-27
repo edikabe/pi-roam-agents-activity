@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "edikabe.agents-activity",
+	"version": "0.5.0",
+	"title": "Agent activity",
+	"description": "Follow agents and subagents live and explore their task history on a tree.",
+	"icon": "smart_toy",
+	"requires": ["pi.chrome", "pi.coding", "pi.sessions", "pi.subagents", "pi.transcript"]
+}

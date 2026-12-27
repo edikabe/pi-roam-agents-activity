@@ -1,0 +1,449 @@
+.root {
+	--ink: var(--semantic-color-text-primary);
+	--muted: var(--semantic-color-text-secondary);
+	--line: var(--semantic-color-border-secondary);
+	--fill: var(--semantic-color-background-fill-secondary);
+	--hover: var(--semantic-color-background-fill-ghost-hover);
+	--accent: var(--semantic-color-text-information);
+	--positive: var(--semantic-color-text-positive);
+	--negative: var(--semantic-color-text-negative);
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	margin: 0 auto;
+	padding: 14px;
+	gap: 12px;
+	height: 100%;
+	width: 100%;
+	min-height: 0;
+	min-width: 0;
+	color: var(--ink);
+	font-size: 13px;
+	line-height: 1.45;
+	font-variant-numeric: tabular-nums;
+	overflow: auto;
+	overflow-wrap: anywhere;
+}
+.root[data-agents="app"] {
+	max-width: 1110px;
+	padding: clamp(14px, 4vw, 46px);
+	gap: 20px;
+}
+.heading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	font-size: 21px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+.heading svg {
+	color: var(--accent);
+}
+.root button,
+.root input {
+	color: inherit;
+	font: inherit;
+	background: transparent;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+.root button,
+.open {
+	cursor: pointer;
+	border-radius: 7px;
+}
+.root :is(button, a, input):focus-visible {
+	outline: 2px solid var(--semantic-color-border-information);
+	outline-offset: -2px;
+}
+.root output,
+.root [role="alert"] {
+	display: block;
+	padding: 14px;
+	text-align: center;
+	color: var(--muted);
+}
+.scope,
+.toolbar,
+.filters,
+.calls {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+	border: 0;
+}
+.scope {
+	gap: 2px;
+	border-radius: 9px;
+	background: var(--fill);
+	padding: 3px;
+}
+.scope button {
+	flex: 1 1 auto;
+	font-size: 12px;
+	padding: 6px;
+	font-weight: 500;
+	color: var(--muted);
+}
+.scope button[aria-pressed="true"] {
+	background: var(--semantic-color-background-surface);
+	color: var(--ink);
+	box-shadow: 0 1px 3px #0001;
+}
+.toolbar {
+	justify-content: space-between;
+	gap: 10px;
+}
+.toolbar input {
+	flex: 1 1 250px;
+	max-width: 375px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	border: 1px solid var(--line);
+	font-size: 13px;
+}
+.filters button,
+.root .more {
+	display: flex;
+	gap: 5px;
+	align-items: center;
+	padding: 6px 9px;
+	font-size: 13px;
+	color: var(--muted);
+	font-weight: 500;
+}
+.filters button:hover,
+.summary:hover,
+.root .more:hover,
+.open:hover {
+	background: var(--hover);
+}
+.filters button[aria-pressed="true"] {
+	background: var(--fill);
+	color: var(--ink);
+}
+.filters span {
+	min-width: 1.15em;
+	font-size: 12px;
+	color: var(--muted);
+}
+.filters [data-filter="active"] span {
+	color: var(--positive);
+}
+.filters [data-filter="attention"] span {
+	color: var(--accent);
+}
+.root .more {
+	margin: 12px auto;
+	border: 1px solid var(--line);
+}
+.scroll {
+	overflow: auto;
+	min-height: 85px;
+}
+.list {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	border-block: 1px solid var(--line);
+}
+.agent + .agent {
+	border-top: 1px solid var(--line);
+}
+.summary {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding-inline-end: 4px;
+}
+.summary .toggle {
+	display: grid;
+	grid-template-columns: 15px minmax(0, 1fr) minmax(70px, 19%) minmax(90px, 19%) 62px;
+	grid-template-areas: "arrow title model status time";
+	flex: 1;
+	align-items: center;
+	column-gap: 12px;
+	text-align: start;
+	padding: 14px 0 14px 8px;
+	color: var(--muted);
+}
+.toggle svg {
+	grid-area: arrow;
+}
+.toggle[aria-expanded="true"] svg {
+	transform: rotate(90deg);
+}
+.identity {
+	grid-area: title;
+	min-width: 0;
+	font-size: 12px;
+}
+.identity strong,
+.identity > span,
+.status span,
+.model {
+	display: block;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.identity strong {
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 560;
+	margin-bottom: 2px;
+}
+.model {
+	grid-area: model;
+	font:
+		12px / 1.5 ui-monospace,
+		monospace;
+}
+.time {
+	grid-area: time;
+	font-size: 12px;
+	text-align: end;
+	white-space: nowrap;
+}
+.open {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	color: var(--muted);
+	flex-shrink: 0;
+}
+.open:hover {
+	color: var(--ink);
+}
+.status {
+	grid-area: status;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	font-weight: 500;
+}
+.status::before {
+	content: "";
+	flex: 0 0 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.5;
+}
+.agent:is([data-state="busy"], [data-state="starting"]) .status {
+	color: var(--positive);
+}
+.agent:is([data-state="busy"], [data-state="starting"]) .status::before {
+	opacity: 1;
+	box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 14%, transparent);
+}
+.agent[data-state="failed"] .status,
+.calls [data-outcome="failed"] span,
+.failure {
+	color: var(--negative);
+}
+.agent[data-state="stopped"] .status {
+	color: var(--semantic-color-text-warning);
+}
+.agent[data-state="unread"] .status {
+	color: var(--accent);
+}
+.detail {
+	display: grid;
+	gap: 12px;
+	background: var(--fill);
+	border-radius: 9px;
+	margin: 0 4px 12px 32px;
+	padding: 14px 16px;
+}
+.detail h3,
+.detail small {
+	margin: 0 0 4px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+.detail p {
+	margin: 0;
+	white-space: pre-wrap;
+}
+.calls {
+	list-style: none;
+}
+.calls li {
+	padding: 3px 6px;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	font:
+		12px / 1.4 ui-monospace,
+		monospace;
+}
+.calls span {
+	margin-right: 5px;
+	color: var(--muted);
+}
+.calls [data-outcome="success"] span {
+	color: var(--positive);
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+@container (max-width: 785px) {
+	.summary .toggle {
+		grid-template-areas: "arrow title title time" "arrow status model model";
+		grid-template-columns: 14px minmax(0, 1fr) minmax(0, 25%) 58px;
+		gap: 6px 8px;
+		padding: 11px 0 11px 2px;
+	}
+	.summary {
+		gap: 3px;
+		padding: 0;
+	}
+	.identity span {
+		font-size: 12px;
+	}
+	.time {
+		align-self: start;
+	}
+	.model {
+		text-align: end;
+		font-size: 11px;
+	}
+	.detail {
+		margin-left: 0;
+	}
+}
+@container (max-width: 470px) {
+	.filters {
+		gap: 2px;
+	}
+	.filters button {
+		font-size: 12px;
+		gap: 3px;
+		padding: 6px;
+	}
+	.filters span {
+		font-size: 11px;
+		min-width: 0;
+	}
+	.open {
+		width: 30px;
+	}
+}
+@container (max-width: 340px) {
+	.filters {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		width: 100%;
+	}
+	.filters button {
+		justify-content: space-between;
+	}
+	.summary .toggle {
+		grid-template-columns: 12px minmax(0, 1fr) 48px;
+		grid-template-areas: "arrow title time" "arrow status status" "arrow model model";
+		gap: 4px;
+	}
+	.model {
+		text-align: start;
+	}
+}
+.root[data-agents="app"]:has([data-agents-view="graph"][aria-pressed="true"]) {
+	max-width: none;
+	padding: clamp(14px, 2.2vw, 30px);
+	gap: 14px;
+}
+.modes {
+	display: flex;
+	gap: 2px;
+	min-width: 0;
+	margin: 0;
+	padding: 3px;
+	border: none;
+	border-radius: 9px;
+	background: var(--fill);
+}
+.modes button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 9px;
+	color: var(--muted);
+	font-weight: 500;
+}
+.modes button[aria-pressed="true"] {
+	background: var(--semantic-color-background-surface);
+	color: var(--ink);
+	box-shadow: 0 1px 3px #0001;
+}
+.modes [aria-pressed="true"] svg {
+	color: var(--accent);
+}
+.notes:empty {
+	display: none;
+}
+.notes .more {
+	margin: 0 auto;
+}
+@container (max-width: 785px) {
+	.toolbar .modes {
+		order: -2;
+	}
+	.toolbar input {
+		order: -1;
+		max-width: none;
+		flex: 1 1 110px;
+	}
+	.toolbar {
+		gap: 7px;
+	}
+	.filters {
+		width: 100%;
+		justify-content: space-between;
+	}
+	.modes button {
+		gap: 3px;
+		font-size: 12px;
+		padding: 5px 6px;
+	}
+}
+
+.root[data-agents="pane"] {
+	flex: 1;
+}
+.scope .full {
+	display: grid;
+	place-items: center;
+	min-width: 30px;
+	min-height: 30px;
+	border-radius: 6px;
+	color: var(--muted);
+}
+.scope .full:hover {
+	background: var(--hover);
+	color: var(--ink);
+}
+.calls .showCommand {
+	font: inherit;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+.calls .showCommand:hover {
+	color: var(--accent);
+}
