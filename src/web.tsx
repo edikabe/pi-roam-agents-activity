@@ -1,6 +1,15 @@
 import { IconButton } from "@earendil-works/elanor-react";
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
-import { appView, homePath, PluginTexts, plugin, useLinkHref, useMessages } from "@earendil-works/pi-roam/v1/web";
+import {
+	ArrowBackIcon,
+	appView,
+	homePath,
+	navigate,
+	PluginTexts,
+	plugin,
+	useLinkHref,
+	useMessages,
+} from "@earendil-works/pi-roam/v1/web";
 import { TitleBarItem, TitleBarTitle } from "@earendil-works/pi-roam/v1/web/chrome";
 import {
 	SessionParts,
@@ -13,6 +22,7 @@ import styles from "./agents.module.css";
 import { Overview, ThisSession } from "./list.tsx";
 import { messages } from "./messages.ts";
 import { agents } from "./plugin.ts";
+import { canReturn } from "./return.ts";
 import { shortcutProps } from "./shortcut.ts";
 
 const app = agents.app("app");
@@ -98,7 +108,18 @@ function App() {
 		<div className={styles.root} data-agents="app">
 			<TitleBarTitle title={t("title")} />
 			<h1 className={styles.heading}>
-				<ActivityIcon />
+				<IconButton
+					data-agents-back=""
+					hierarchy="tertiary"
+					title={t("back")}
+					aria-label={t("back")}
+					onClick={() => {
+						if (canReturn(window.navigation, location.href)) window.history.back();
+						else navigate(homePath([]));
+					}}
+				>
+					<ArrowBackIcon />
+				</IconButton>
 				{t("title")}
 			</h1>
 			<Overview />

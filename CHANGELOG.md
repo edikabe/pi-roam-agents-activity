@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0] — 2026-12-30
+
+### English
+
+- Return from the full page to the previous Pi screen, or to Home if the browser cannot identify it.
+- Filter **Unread** replies in Graph and List without changing **Review**.
+
+### Français
+
+- Reviens de la pleine page à l’écran Pi précédent, ou à l’accueil si le navigateur ne peut pas l’identifier.
+- Isole les réponses **Non lues** dans le graphe et la liste sans modifier **À voir**.
+
 ## [0.5.1] — 2026-12-27
 
 ### English

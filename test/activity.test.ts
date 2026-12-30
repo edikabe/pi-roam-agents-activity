@@ -460,3 +460,37 @@ test("parallel live commands are matched by call id, not guessed from the tool n
 	);
 	assert.doesNotMatch(JSON.stringify(treeOf(rows)), /git status/);
 });
+
+test("Unread uses reply state, not the inherited session flag, and keeps review and search counts independent", () => {
+	const agents = agentsOf(
+		{ ...session, unread: true },
+		{
+			...snapshot,
+			subagents: [
+				conversation("3", { kind: "idle" }),
+				conversation("4", { kind: "stopped" }),
+				conversation("5", { kind: "failed", reason: "model_error" }),
+			],
+		},
+	);
+	const { groups, rows } = filterAgents(agents, "meteo", "unread");
+	assert.deepEqual(rows, [agents[0]]);
+	assert.equal(groups.all.length, 4);
+	assert.equal(groups.subagents.length, 3);
+	assert.deepEqual(
+		groups.attention.map((a) => a.state),
+		["unread", "stopped", "failed"],
+	);
+	assert.deepEqual(filterAgents(agents, "Agent 4", "unread").rows, []);
+	assert.deepEqual(filterAgents(agents, "Agent 4", "attention").rows, [agents[2]]);
+	for (const kind of ["stopped", "busy", "failed"] as const) {
+		const nonReply = agentsOf(
+			{ ...session, unread: true },
+			{
+				...snapshot,
+				conversations: [conversation("2", kind === "failed" ? { kind, reason: "model_error" } : { kind })],
+			},
+		);
+		assert.deepEqual(filterAgents(nonReply, "", "unread").rows, []);
+	}
+});

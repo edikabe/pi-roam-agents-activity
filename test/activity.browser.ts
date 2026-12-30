@@ -5,6 +5,7 @@ import { basename, join } from "node:path";
 import { after, before, test } from "node:test";
 import {
 	BACKGROUND_CONTEXT as ctx,
+	MyMarks,
 	type SessionId,
 	sessionOf,
 	until,
@@ -13,7 +14,7 @@ import {
 } from "@earendil-works/pi-roam/v1";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
-import { AgentConversation, ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import { AgentConversation, ReadAt, ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
 	callAnswer,
@@ -540,3 +541,104 @@ test("prompt does not open the activity pane", { skip: BROWSER_SKIP }, async () 
 		await page.close(ctx);
 	}
 });
+for (const viewport of [DESKTOP, PHONE])
+	test(`full page return at ${viewport.width}`, { skip: BROWSER_SKIP }, async () => {
+		const page = await openPage({ plugins, as: owner, viewport }, ctx);
+		const b = page.browser;
+		const back = "[data-agents-back]";
+		try {
+			await seed(page);
+			await preference(page, "language", "en");
+			await page.open(APP);
+			await b.wait(visible(`${back}[aria-label="Back"]`));
+			await preference(page, "language", "fr");
+			await b.wait(visible(`${back}[aria-label="Retour"]`));
+			await b.click(back);
+			await b.wait(`location.search === "?app=pi.home.app"`);
+			await page.open(APP);
+			await b.wait(visible(LIST));
+			await b.click(LIST);
+			await b.wait(`document.querySelectorAll('li[data-agent="main"] a').length===2`);
+			await b.click('li[data-agent="main"] a');
+			await b.wait(visible(ICON));
+			const discussion = await b.evaluate("location.href");
+			// Reproduce Switchboard's plain link in the originating discussion without requiring that plugin.
+			await b.evaluate(
+				`(()=>{const a=document.createElement('a');a.href='${APP}';a.dataset.sbActivity='';document.body.append(a);a.click()})()`,
+			);
+			await b.wait(visible(back));
+			await b.click(back);
+			await b.wait(visible(ICON));
+			assert.equal(await b.evaluate("location.href"), discussion);
+			await b.click(ICON);
+			await b.wait(visible("[data-agents-full]"));
+			const origin = await b.evaluate("location.href");
+			await b.click("[data-agents-full]");
+			await b.wait(visible(back));
+			await b.click(back);
+			await b.wait(visible("[data-agents-full]"));
+			assert.equal(await b.evaluate("location.href"), origin);
+			assert.deepEqual(b.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	});
+
+test(
+	"Unread tracks replies in Graph and List across a language change and search",
+	{ skip: BROWSER_SKIP },
+	async () => {
+		const page = await openPage({ plugins, as: owner, viewport: PHONE }, ctx);
+		const b = page.browser;
+		const filter = '[data-filter="unread"]';
+		try {
+			const session = await seed(page, 0, ["Ready."]);
+			await preference(page, "language", "en");
+			await page.open(APP);
+			// Open the panel in another discussion so the incoming reply remains unread.
+			await b.wait(visible(LIST));
+			await b.click(LIST);
+			await b.type("[data-agents] input", "documentation");
+			await b.wait(`document.querySelectorAll('li[data-agent="main"] a').length===1`);
+			await b.click('li[data-agent="main"] a');
+			await b.wait(visible(ICON));
+			await b.click(ICON);
+			await b.wait(visible("[data-agents-full]"));
+			const origin = await b.evaluate("location.href");
+			await b.click("[data-agents-full]");
+			await b.wait(visible("[data-agents-back]"));
+			await b.click(TREE);
+			await b.wait(visible(filter));
+			assert.match(await b.text(filter), /Unread\s*0/);
+			await b.click(filter);
+			// Pi only flags new replies for a reader with an existing read mark.
+			const client = await page.server.client(page.as, ctx);
+			await client.root(
+				async (root) =>
+					(await root.get(MyMarks, {})).set(
+						{ workspace: session, row: session, mark: ReadAt.name, value: ids.epochMs(1) },
+						root,
+					),
+				ctx,
+			);
+			await submit(page, session);
+			await b.wait(visible(`${GRAPH} [data-state="unread"]`));
+			assert.equal(await b.evaluate(`document.querySelectorAll('${ROW}').length`), 1);
+			await b.click(LIST);
+			await b.wait(visible('li[data-state="unread"]'));
+			await preference(page, "language", "fr");
+			await b.wait(`document.querySelector('${filter}').textContent.includes('Non lues')`);
+			assert.match(await b.text(filter), /Non lues\s*1/);
+			assert.match(await b.text('[data-filter="attention"]'), /À voir\s*1/);
+			await b.type("[data-agents] input", "documentation");
+			await b.wait(`!document.querySelector('${ROW}')`);
+			assert.match(await b.text(filter), /Non lues\s*0/);
+			await b.click("[data-agents-back]");
+			await b.wait(visible("[data-agents-full]"));
+			assert.equal(await b.evaluate("location.href"), origin);
+			assert.deepEqual(b.errors, []);
+		} finally {
+			await page.close(ctx);
+		}
+	},
+);

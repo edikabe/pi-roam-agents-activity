@@ -266,7 +266,8 @@ function Roster({
 								setExpanded(undefined);
 							}}
 						>
-							{t(key)} <span>{groups[key].length.toLocaleString(locale)}</span>
+							{t(key === "unread" ? "unreadFilter" : key)}{" "}
+							<span>{groups[key].length.toLocaleString(locale)}</span>
 						</button>
 					))}
 				</fieldset>

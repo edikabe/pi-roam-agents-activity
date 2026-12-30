@@ -64,7 +64,7 @@ export function agentsOf(session: Session, data: Snapshot): Agent[] {
 	return [row(main, false), ...data.subagents.map((info) => row(info, true))];
 }
 
-export const filters = ["all", "active", "attention", "subagents"] as const;
+export const filters = ["all", "active", "attention", "unread", "subagents"] as const;
 export type Filter = (typeof filters)[number];
 
 export function running(agent: Agent) {
@@ -94,6 +94,7 @@ export function filterAgents(agents: readonly Agent[], query: string, filter: Fi
 		all: found,
 		active: found.filter(running),
 		attention: found.filter((agent) => priority(agent) === 1),
+		unread: found.filter((agent) => agent.state === "unread"),
 		subagents: found.filter((agent) => agent.subagent),
 	};
 	return { groups, rows: groups[filter].sort((a, b) => priority(a) - priority(b) || b.at - a.at) };

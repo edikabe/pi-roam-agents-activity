@@ -16,7 +16,7 @@ git:github.com/edikabe/pi-roam-agents-activity
 
 Dans Coding, clique sur l’icône de liste ramifiée **Afficher l’activité des agents** ou choisis **+ → Activité des agents**. Le panneau s’ouvre sur **Cette session**. L’envoi d’un prompt ne l’ouvre pas.
 
-Choisis **Toutes les sessions** pour voir les autres activités. Les flèches diagonales ouvrent toutes les sessions en pleine page, également accessible depuis le sélecteur d’applications (`/?app=edikabe.agents-activity.app`).
+Choisis **Toutes les sessions** pour voir les autres activités. Les flèches diagonales ouvrent toutes les sessions en pleine page, également accessible depuis le sélecteur d’applications (`/?app=edikabe.agents-activity.app`). La flèche **Retour** en haut à gauche ramène à la page Pi précédente. Si le navigateur ne peut pas l’identifier, elle ouvre l’accueil de Pi.
 
 ### Arbre en temps réel
 
@@ -38,7 +38,7 @@ Pi applique la coloration syntaxique aux commandes Bash et aux scripts JavaScrip
 
 ### Dans les deux vues
 
-**Liste** affiche les mêmes agents par ligne, d’abord ceux en cours, puis ceux à revoir. Déplie une ligne pour le détail de la dernière demande uniquement. Le navigateur mémorise le choix Graphe/Liste pour chaque personne. Les durées indiquent le temps écoulé depuis le début de l’exécution ou la dernière activité. **Au repos** ne signifie pas que la tâche est terminée. **À voir** regroupe les réponses non lues, les erreurs et les interruptions, pas les demandes d’approbation.
+**Liste** affiche les mêmes agents par ligne, d’abord ceux en cours, puis ceux à revoir. Déplie une ligne pour le détail de la dernière demande uniquement. Le navigateur mémorise le choix Graphe/Liste pour chaque personne. Les durées indiquent le temps écoulé depuis le début de l’exécution ou la dernière activité. **Au repos** ne signifie pas que la tâche est terminée. Dans les deux vues, **Non lues** affiche uniquement les réponses non lues. **À voir** regroupe les réponses non lues, les erreurs et les interruptions, pas les demandes d’approbation.
 
 Recherche un espace, une session, un agent, un modèle ou un outil en cours. Les filtres et compteurs couvrent les sessions chargées, jusqu’à 20 au départ. Utilise **Charger plus de sessions** pour en voir davantage. Quand un filtre masque l’agent principal, le nom de la session relie ses sous-agents dans l’arbre sans compter le parent dans les résultats.
 

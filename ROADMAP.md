@@ -7,7 +7,11 @@
 
 ## In progress
 
-No active work.
+0.6.0
+
+- [x] AA-01 — Return to the previous page from full-page activity.
+- [x] AA-02 — Filter unread replies independently of attention items.
+- [x] Verify both features together in the manual trial.
 
 ## Planned versions
 

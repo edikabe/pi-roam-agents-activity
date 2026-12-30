@@ -16,7 +16,7 @@ git:github.com/edikabe/pi-roam-agents-activity
 
 In Coding, click the branching list icon **Show agent activity** or choose **+ → Agent activity**. The pane opens on **This session**. Sending a prompt does not open it.
 
-Choose **All sessions** to see other work. The diagonal arrows open all sessions in a full page, also available from the app switcher (`/?app=edikabe.agents-activity.app`).
+Choose **All sessions** to see other work. The diagonal arrows open all sessions in a full page, also available from the app switcher (`/?app=edikabe.agents-activity.app`). Use **Back** at the top left to return to the previous Pi page. If the browser cannot identify it, the arrow opens Pi home.
 
 ### Live tree
 
@@ -38,7 +38,7 @@ Pi highlights Bash commands and Code Mode JavaScript on the cards and in the ful
 
 ### Both views
 
-**List** shows the same agents in rows, with running agents first, followed by those needing review. Expand a row for its latest request only. The Graph/List preference is saved per person in this browser. Times show elapsed time since the run began or the last activity. **Idle** does not imply completion. **Review** covers unread replies, failures and interruptions, not approval requests.
+**List** shows the same agents in rows, with running agents first, followed by those needing review. Expand a row for its latest request only. The Graph/List preference is saved per person in this browser. Times show elapsed time since the run began or the last activity. **Idle** does not imply completion. In both views, **Unread** shows only unread replies. **Review** covers unread replies, failures and interruptions, not approval requests.
 
 Search by workspace, session, agent, model or current tool. Filters and counts cover the loaded sessions, initially up to 20. Use **Load more sessions** for more. When a filter hides the main agent, a session label keeps its matching subagents connected without counting the parent as a match.
 

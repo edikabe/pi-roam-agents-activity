@@ -1,6 +1,6 @@
 {
 	"name": "@edikabe/agents-activity",
-	"version": "0.5.1",
+	"version": "0.6.0",
 	"author": "Edikabe",
 	"private": true,
 	"description": "Follow agents and subagents live and explore their task history on a tree.",
